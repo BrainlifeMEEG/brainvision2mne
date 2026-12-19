@@ -22,6 +22,7 @@ Output:
 # Authors:
 # - Guiomar Niso (https://github.com/guiomar)
 
+import html
 import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'brainlife_utils'))
@@ -59,8 +60,8 @@ report = mne.Report(title='Brain Vision to MNE Conversion Report')
 report.add_raw(raw=raw, title='Raw Data')
 
 # Add channel information to report
-info_str = str(raw.info)
-report.add_text(info_str, 'Channel Information')
+info_str = html.escape(str(raw.info))
+report.add_html(f'<pre>{info_str}</pre>', title='Channel Information')
 
 # Save report
 report.save(os.path.join('out_report', 'report.html'), overwrite=True, verbose=False, open_browser=False)
